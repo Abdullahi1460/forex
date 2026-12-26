@@ -1,0 +1,1032 @@
+Act as a senior Android application developer, UI/UX designer, backend architect, IoT engineer and cybersecurity engineer.
+
+Build a complete, production-oriented Android application called **ABROB FOREX**, developed by **ABROB Industry**, for managing intelligent ESP32-based digital foreign exchange display boards used by banks, bureaux de change, financial institutions, hotels and currency exchange businesses.
+
+The application must be functional, scalable, secure, responsive and suitable for commercial deployment. Do not create a static demonstration application or populate production screens with fake devices, exchange rates or transactions.
+
+## 1. Project overview
+
+The physical hardware consists of:
+
+- ESP32 microcontroller.
+- MAX7219 FC-16 LED matrix modules.
+- Multiple independent MD_Parola display zones.
+- Wi-Fi connectivity.
+- Automatic internet-based exchange rate retrieval.
+- Adjustable LED brightness.
+- Configurable display orientation.
+- External power supply.
+- Optional battery backup and RTC module.
+
+The current prototype contains 24 individual 8×8 LED matrix modules, arranged into six independent display zones.
+
+Current configuration:
+
+| Zone | Currency | Type | Modules | Orientation |
+|---|---|---|---|---|
+| 0 | USD | BUY | 0–3 | Normal |
+| 1 | USD | SELL | 4–7 | Normal |
+| 2 | GBP | BUY | 8–11 | Rotated 180° |
+| 3 | GBP | SELL | 12–15 | Rotated 180° |
+| 4 | EUR | BUY | 16–19 | Normal |
+| 5 | EUR | SELL | 20–23 | Normal |
+
+Current ESP32 GPIO configuration:
+
+- DATA: GPIO 23
+- CLK: GPIO 18
+- CS: GPIO 5
+
+The final hardware will support ten or more currencies, date and time displays, multiple devices and configurable display zones.
+
+Do not hardcode the application to only three currencies or six display zones.
+
+## 2. Application branding and UI/UX
+
+Application name: ABROB FOREX
+
+Developer: ABROB Industry
+
+Tagline: Intelligent Currency Display Management
+
+Create a premium, modern, professional financial and industrial IoT interface.
+
+Design requirements:
+
+- Minimalist and professional.
+- White and deep navy backgrounds.
+- Black primary text in light mode.
+- Blue primary accent color.
+- Green for connected and successful states.
+- Red for errors and disconnected devices.
+- Orange for warnings.
+- Light mode, dark mode and system theme.
+- Clean typography.
+- Compact financial tables.
+- Subtle animations.
+- Responsive layouts for Android smartphones and tablets.
+- Proper Android system navigation and safe-area handling.
+- Avoid excessive gradients, oversized cards and unnecessary decorative elements.
+- Use Material Design 3 components where appropriate.
+- Ensure accessibility and readable text.
+
+Create bottom navigation with five sections:
+
+1. Home
+2. Rates
+3. Devices
+4. Activity
+5. Profile
+
+## 3. Authentication and user management
+
+Create a complete authentication system supporting:
+
+- User registration.
+- Email and password login.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Secure session management.
+- Remember login.
+- Optional biometric application unlock.
+- Logout.
+- Account deletion.
+
+Registration fields:
+
+- Full name.
+- Email address.
+- Phone number.
+- Country.
+- Business or organization name.
+- Password.
+- Confirm password.
+
+Support multiple organizations and role-based access control.
+
+### Super Administrator
+
+ABROB Industry system administrator.
+
+Permissions:
+
+- Manage all organizations.
+- Manage all registered devices.
+- Manage customers and subscriptions.
+- Activate or suspend devices.
+- Manage firmware releases.
+- Monitor platform health.
+- View system-wide audit logs.
+- Manage supported currencies.
+- Manage global system settings.
+
+### Organization Owner
+
+Permissions:
+
+- Manage their organization.
+- Register and remove devices.
+- Invite employees.
+- Assign permissions.
+- Manage exchange rates.
+- Configure devices.
+- View activity logs.
+- Manage subscription and organization settings.
+
+### Administrator
+
+Permissions:
+
+- Configure authorized devices.
+- Manage currency rates.
+- Manage authorized operators.
+- View device status and activity.
+
+### Operator
+
+Permissions:
+
+- View exchange rates.
+- Update authorized buying and selling rates.
+- Synchronize rates to assigned devices.
+- View device status.
+
+Operators must not modify security settings, ownership or firmware without permission.
+
+### Viewer
+
+Read-only access to exchange rates, device status and permitted reports.
+
+Enforce all permissions on the backend, not only in the user interface.
+
+## 4. Home dashboard
+
+Create a real-time dashboard containing:
+
+- Personalized welcome message.
+- Organization name.
+- Total registered devices.
+- Online devices.
+- Offline devices.
+- Devices requiring attention.
+- Number of active currencies.
+- Current exchange rate operating mode.
+- Last successful synchronization.
+- Next scheduled synchronization.
+- Selected device.
+- Latest exchange rates.
+- Recent activity.
+- Connection status.
+- Notifications.
+
+Include quick actions:
+
+- Add Device.
+- Update Rates.
+- Synchronize Now.
+- Device Configuration.
+- Manual Mode.
+- Automatic Mode.
+- Display Test.
+
+Allow the user to switch between registered display boards.
+
+Never display a device as online unless its recent heartbeat or local connection confirms connectivity.
+
+## 5. Exchange rate management
+
+Support the following currencies initially:
+
+- USD — United States Dollar.
+- GBP — British Pound Sterling.
+- EUR — Euro.
+- CAD — Canadian Dollar.
+- JPY — Japanese Yen.
+- SAR — Saudi Riyal.
+- CHF — Swiss Franc.
+- CNY — Chinese Yuan.
+- ZAR — South African Rand.
+- GHS — Ghanaian Cedi.
+
+Allow administrators to add, remove, enable, disable and reorder currencies.
+
+Support additional currencies, including AED, AUD, SGD, XOF and others.
+
+Default base currency: NGN — Nigerian Naira.
+
+Allow the base currency to be changed for international deployment.
+
+Display:
+
+- Currency flag.
+- Currency code.
+- Currency name.
+- Buying rate.
+- Selling rate.
+- Rate spread.
+- Percentage spread.
+- Last updated timestamp.
+- Data source.
+- Automatic or manual status.
+- Rate freshness indicator.
+- Previous rate.
+- Rate movement indicator.
+
+Provide historical exchange rate charts using actual stored historical data.
+
+Support three operating modes.
+
+### Automatic mode
+
+Retrieve rates from a configured external provider and synchronize them to selected devices.
+
+The current prototype uses:
+
+https://raw.githubusercontent.com/bukunmialuko/cbn-rates/main/data/latest.json
+
+The existing firmware expects:
+
+```json
+{
+  "rates": {
+    "USD": {
+      "buy": 1375.0,
+      "sell": 1385.0
+    },
+    "GBP": {
+      "buy": 1830.0,
+      "sell": 1870.0
+    },
+    "EUR": {
+      "buy": 1585.0,
+      "sell": 1630.0
+    }
+  }
+}
+```
+
+These values are examples only.
+
+Create a provider adapter architecture to support different exchange rate APIs and JSON structures.
+
+Verify the actual provider response before relying on its schema.
+
+Do not describe third-party GitHub data as an official direct CBN API.
+
+Support configurable automatic update intervals:
+
+- 1 minute.
+- 5 minutes.
+- 10 minutes.
+- 15 minutes.
+- 30 minutes.
+- 1 hour.
+- Custom interval.
+
+Default interval: 30 minutes.
+
+Display both the provider's data timestamp and the device synchronization timestamp separately.
+
+### Manual mode
+
+Allow authorized operators to enter BUY and SELL rates manually.
+
+Include:
+
+- Individual currency editing.
+- Bulk rate editing.
+- Input validation.
+- Preview before publishing.
+- Save as draft.
+- Publish immediately.
+- Scheduled publication.
+- Confirmation before applying changes.
+- Undo or restore previous rate configuration.
+- Optional approval workflow.
+
+Manual rates must not be overwritten by automatic synchronization while manual mode is active.
+
+### Hybrid mode
+
+Retrieve reference rates automatically and apply administrator-defined margins.
+
+Support:
+
+- Fixed NGN buying adjustment.
+- Fixed NGN selling adjustment.
+- Percentage buying adjustment.
+- Percentage selling adjustment.
+- Individual currency margins.
+- Global margin settings.
+- Configurable rounding and decimal precision.
+
+Clearly distinguish source rates from final displayed commercial rates.
+
+Never generate fictional buying or selling rates when provider data is missing.
+
+## 6. Device registration and management
+
+Create a dedicated Devices section.
+
+Allow users to register multiple ESP32 display boards.
+
+Support:
+
+- QR code scanning.
+- Manual device ID entry.
+- Secure device pairing code.
+- Local Wi-Fi device discovery.
+- Optional Bluetooth provisioning when supported by firmware.
+- Device ownership verification.
+- Device renaming.
+- Device grouping.
+- Device location labels.
+- Organization assignment.
+- Secure device transfer.
+- Device removal.
+
+Each device profile should contain:
+
+- Device name.
+- Unique device ID.
+- Hardware model.
+- Serial number.
+- MAC address, when available.
+- Local IP address.
+- Firmware version.
+- Hardware revision.
+- Number of LED modules.
+- Number of display zones.
+- Supported currencies.
+- Current operating mode.
+- Wi-Fi connection status.
+- Wi-Fi RSSI.
+- Last heartbeat.
+- Last successful synchronization.
+- Uptime.
+- Available memory, when reported.
+- Device registration date.
+- Device owner.
+- Device capabilities.
+
+Only show telemetry actually reported by the device.
+
+## 7. Device onboarding wizard
+
+Create a guided device setup process.
+
+Step 1: Search for a new device or scan its QR code.
+
+Step 2: Connect to the ESP32 configuration access point or supported provisioning interface.
+
+Step 3: Enter the target Wi-Fi network name and password.
+
+Step 4: Send network configuration securely.
+
+Step 5: Verify successful device connectivity.
+
+Step 6: Assign the device name and organization.
+
+Step 7: Configure currencies and display zones.
+
+Step 8: Run a display hardware test.
+
+Step 9: Complete registration and synchronize initial rates.
+
+Support recovery when Wi-Fi provisioning fails.
+
+Never store Wi-Fi passwords in plaintext cloud database records, logs or analytics.
+
+## 8. Advanced device configuration
+
+Create a comprehensive configuration screen for each registered device.
+
+### Hardware configuration
+
+Allow authorized administrators to configure:
+
+- Total number of MAX7219 modules.
+- Total number of display zones.
+- Modules per display zone.
+- Currency assigned to each zone.
+- BUY or SELL assignment.
+- Starting module index.
+- Ending module index.
+- Display hardware type.
+- Data pin.
+- Clock pin.
+- Chip select pin.
+
+Hardware pin changes must be restricted to advanced settings and validated against the actual device model.
+
+Validate module ranges and prevent overlapping zones.
+
+### Display orientation
+
+Each display zone must support:
+
+- Normal orientation.
+- 180-degree rotation.
+- Horizontal flip.
+- Vertical flip.
+- BUY and SELL position swapping.
+
+The GBP row in the current prototype is physically rotated by 180 degrees.
+
+The ESP32 firmware uses MD_Parola zone effects:
+
+```cpp
+display.setZoneEffect(2, true, PA_FLIP_UD);
+display.setZoneEffect(2, true, PA_FLIP_LR);
+
+display.setZoneEffect(3, true, PA_FLIP_UD);
+display.setZoneEffect(3, true, PA_FLIP_LR);
+```
+
+The application should expose these orientation settings through a visual interface.
+
+### Brightness control
+
+Provide:
+
+- Brightness slider from 0 to 15.
+- Global brightness control.
+- Individual zone brightness, when supported.
+- Daytime brightness.
+- Nighttime brightness.
+- Scheduled brightness changes.
+- Automatic brightness when a compatible light sensor is installed.
+- Display on/off control.
+
+### Display formatting
+
+Allow:
+
+- Decimal precision.
+- Text alignment.
+- Currency symbol visibility.
+- Thousands separators.
+- Static display mode.
+- Scrolling display mode.
+- Scroll speed.
+- Text size or supported font selection.
+- Configurable number formatting.
+- Leading zero settings.
+
+Validate whether formatted text fits within the selected LED zone.
+
+## 9. Interactive LED matrix layout designer
+
+Create a visual display configuration tool.
+
+Show a realistic preview of the physical LED matrix arrangement.
+
+Allow the administrator to:
+
+- Add display rows.
+- Add display zones.
+- Assign currencies.
+- Assign BUY and SELL values.
+- Reorder currency rows.
+- Rotate individual display zones.
+- Swap display positions.
+- Configure module counts.
+- Preview displayed values.
+- Preview brightness.
+- Identify module indexes.
+- Test individual display zones.
+
+Example layout:
+
+FOREIGN EXCHANGE — NAIRA RATES
+
+DATE: DD MMM YYYY
+TIME: HH:MM
+
+| Currency | BUY NGN | SELL NGN |
+|---|---|---|
+| USD | Rate | Rate |
+| GBP | Rate | Rate |
+| EUR | Rate | Rate |
+| CAD | Rate | Rate |
+| JPY | Rate | Rate |
+| SAR | Rate | Rate |
+| CHF | Rate | Rate |
+| CNY | Rate | Rate |
+| ZAR | Rate | Rate |
+| GHS | Rate | Rate |
+
+Provide an LED-style preview using red or orange dot-matrix numbers.
+
+Preview data must be clearly labeled when it is simulated.
+
+## 10. Date and time configuration
+
+Support:
+
+- NTP synchronization.
+- Configurable time zone.
+- Default time zone: Africa/Lagos, UTC+1.
+- 12-hour and 24-hour formats.
+- Configurable date format.
+- Manual time synchronization.
+- RTC synchronization when supported.
+- Date display zone assignment.
+- Time display zone assignment.
+- Last successful time synchronization.
+
+## 11. Local and remote connectivity
+
+Implement two independent communication methods.
+
+### Local mode
+
+Allow the Android application to communicate directly with the ESP32 over the same Wi-Fi network or its configuration access point.
+
+Local operation should support:
+
+- Device discovery.
+- Rate updates.
+- Display configuration.
+- Brightness adjustment.
+- Hardware testing.
+- Device status.
+- Device restart.
+
+Internet access should not be required for supported local operations after secure pairing.
+
+### Cloud mode
+
+Allow authorized users to manage devices remotely from any location.
+
+Use secure MQTT over TLS or authenticated HTTPS communication.
+
+Support:
+
+- Device heartbeats.
+- Remote rate updates.
+- Remote configuration.
+- Remote brightness control.
+- Remote restart.
+- Command acknowledgement.
+- Configuration synchronization.
+- Device event reporting.
+
+Show the active communication method:
+
+- Local Wi-Fi.
+- Cloud connected.
+- Offline.
+
+Do not report commands as successful until the device acknowledges execution.
+
+Queue eligible commands when a device is offline, with expiration times and safe retry policies.
+
+## 12. Device control and diagnostics
+
+Create a device maintenance page containing:
+
+- Restart device.
+- Synchronize exchange rates.
+- Synchronize time.
+- Refresh status.
+- Display on/off.
+- Clear display.
+- Test all LEDs.
+- Test individual zones.
+- Display test numbers.
+- Wi-Fi signal strength.
+- Firmware information.
+- Device uptime.
+- Connection diagnostics.
+- API response diagnostics.
+- Error logs.
+- Memory information when available.
+
+Include confirmation dialogs for restart, factory reset and destructive operations.
+
+Factory reset must require appropriate administrator permission.
+
+## 13. Offline operation and reliability
+
+Implement reliable offline behavior.
+
+- Store the last valid exchange rates.
+- Store device configurations locally.
+- Allow authorized offline local control.
+- Display a clear offline indicator.
+- Show the age of cached exchange rates.
+- Never replace valid rates with zero when an API request fails.
+- Retry failed network operations with exponential backoff.
+- Synchronize permitted changes when connectivity returns.
+- Prevent duplicate command execution.
+- Detect conflicting configuration updates.
+- Preserve manual mode during network interruptions.
+- Recover safely after device power failure.
+
+Use local Android storage such as Room or SQLite for cached data.
+
+The ESP32 firmware should use Preferences/NVS for persistent configuration and last valid rates.
+
+## 14. Notifications
+
+Create an in-app notification center and Android push notifications.
+
+Support notifications for:
+
+- Device offline.
+- Device reconnected.
+- Exchange rates updated.
+- Exchange rate retrieval failed.
+- Exchange rate data stale.
+- Configuration applied.
+- Configuration rejected.
+- Firmware update available.
+- Firmware update completed.
+- Unauthorized login attempt.
+- Device registration.
+- Device transfer.
+- Low battery when battery monitoring is supported.
+- Power supply interruption when supported.
+
+Allow users to customize notification preferences.
+
+## 15. Activity and audit history
+
+Record important system events.
+
+Each record should contain:
+
+- Event type.
+- Timestamp.
+- User responsible.
+- Organization.
+- Device.
+- Previous value.
+- New value.
+- Result.
+- Command reference.
+- Failure reason when applicable.
+
+Support filtering by:
+
+- Device.
+- Currency.
+- User.
+- Date range.
+- Event type.
+- Success or failure.
+
+Provide export functionality in CSV and PDF formats.
+
+Audit records must not be editable by ordinary users.
+
+## 16. Firmware management and OTA
+
+Create a firmware management system for authorized administrators.
+
+Support:
+
+- Current firmware version.
+- Available firmware version.
+- Release notes.
+- Hardware compatibility checks.
+- Signed firmware verification.
+- OTA update progress.
+- Update success or failure.
+- Firmware update history.
+- Safe rollback when supported.
+
+Only allow firmware installation when the device confirms compatibility.
+
+Never simulate a successful firmware update.
+
+## 17. Organization and profile settings
+
+Create user profile settings containing:
+
+- Profile picture.
+- Full name.
+- Email.
+- Phone number.
+- Password change.
+- Language.
+- Theme.
+- Notification preferences.
+- Security settings.
+- Active sessions.
+- Logout.
+
+Organization settings:
+
+- Business name.
+- Business logo.
+- Contact information.
+- Country.
+- Base currency.
+- Default time zone.
+- Default exchange rate provider.
+- Default update interval.
+- Employee management.
+- Device groups.
+- Permissions.
+- Organization audit logs.
+
+Support English initially and prepare the application for Hausa, French and Arabic localization.
+
+## 18. Backend architecture
+
+Use Supabase for the initial backend implementation.
+
+Recommended services:
+
+- Supabase Authentication.
+- PostgreSQL database.
+- Row Level Security.
+- Supabase Realtime.
+- Edge Functions.
+- Storage.
+- Scheduled backend jobs.
+
+Use an external secure MQTT broker if MQTT is selected for device communication.
+
+Do not assume Supabase itself provides a general-purpose MQTT broker.
+
+Create database tables for:
+
+- profiles
+- organizations
+- organization_members
+- roles
+- permissions
+- devices
+- device_credentials
+- device_groups
+- device_group_members
+- device_capabilities
+- device_configurations
+- display_zones
+- currencies
+- exchange_rate_providers
+- exchange_rates
+- exchange_rate_history
+- rate_adjustments
+- rate_publications
+- device_commands
+- device_command_results
+- device_heartbeats
+- device_events
+- notifications
+- notification_preferences
+- audit_logs
+- firmware_releases
+- firmware_update_history
+
+Use UUID primary keys, foreign keys, appropriate indexes, timestamps and database constraints.
+
+Implement strict organization-level data isolation through Row Level Security.
+
+A user must never access another organization's devices or exchange rates without explicit authorization.
+
+Never expose Supabase service-role keys or external provider secret keys in the Android application or public firmware.
+
+## 19. ESP32 communication API contract
+
+Define and document a versioned device API.
+
+Proposed local ESP32 endpoints:
+
+```text
+GET  /api/v1/status
+GET  /api/v1/info
+GET  /api/v1/capabilities
+GET  /api/v1/rates
+PUT  /api/v1/rates
+GET  /api/v1/config
+PUT  /api/v1/config
+PUT  /api/v1/display/brightness
+PUT  /api/v1/display/orientation
+PUT  /api/v1/display/power
+POST /api/v1/display/test
+POST /api/v1/sync/rates
+POST /api/v1/sync/time
+POST /api/v1/restart
+POST /api/v1/wifi/configure
+POST /api/v1/ota
+```
+
+Example rate update payload:
+
+```json
+{
+  "command_id": "unique-command-id",
+  "mode": "manual",
+  "base_currency": "NGN",
+  "rates": {
+    "USD": {
+      "buy": 1375.0,
+      "sell": 1385.0
+    },
+    "GBP": {
+      "buy": 1830.0,
+      "sell": 1870.0
+    },
+    "EUR": {
+      "buy": 1585.0,
+      "sell": 1630.0
+    }
+  }
+}
+```
+
+Example display zone configuration:
+
+```json
+{
+  "zone_id": 2,
+  "currency": "GBP",
+  "rate_type": "buy",
+  "start_module": 8,
+  "end_module": 11,
+  "rotation": 180,
+  "flip_horizontal": true,
+  "flip_vertical": true,
+  "brightness": 0,
+  "decimal_places": 1,
+  "alignment": "center",
+  "enabled": true
+}
+```
+
+Define rotation and flip fields consistently so that the same transformation is not applied twice.
+
+Example command response:
+
+```json
+{
+  "success": true,
+  "command_id": "unique-command-id",
+  "status": "applied",
+  "configuration_version": 2,
+  "message": "Configuration applied successfully"
+}
+```
+
+These are proposed API contracts. The existing ESP32 firmware must be extended to implement them.
+
+Create an Android device communication service that separates networking logic from the user interface.
+
+Use authenticated requests and validate all responses.
+
+## 20. Security requirements
+
+Implement production-oriented security.
+
+- Secure device pairing.
+- Unique credentials for every device.
+- Device credential revocation.
+- Encrypted cloud communication.
+- Authenticated local commands.
+- Secure Android credential storage.
+- Role-based authorization.
+- Row Level Security.
+- Input validation.
+- Rate limiting.
+- Command replay protection.
+- Idempotent command processing.
+- Audit logging.
+- Session expiration.
+- Signed firmware verification.
+- Secure password reset.
+- Protection against unauthorized device ownership changes.
+
+Do not use hardcoded administrator passwords.
+
+Do not use the ESP32 MAC address as the only authentication credential.
+
+Do not expose sensitive device configuration or Wi-Fi passwords through unauthenticated endpoints.
+
+## 21. Android technical requirements
+
+Prefer native Android development using:
+
+- Kotlin.
+- Jetpack Compose.
+- Material Design 3.
+- MVVM or Clean Architecture.
+- Coroutines and Flow.
+- Room database.
+- WorkManager.
+- Retrofit or Ktor.
+- Android Keystore.
+- Firebase Cloud Messaging for push notifications where appropriate.
+
+If the application builder uses Flutter or React Native, retain the same functionality, security requirements and modular architecture.
+
+Support Android 8.0 and newer where practical.
+
+Target the Android SDK version required by current Google Play publishing policies.
+
+Handle network permissions, local device discovery permissions, notification permissions and camera permissions appropriately.
+
+## 22. Testing requirements
+
+Implement tests for:
+
+- Authentication.
+- Role permissions.
+- Organization data isolation.
+- Device registration.
+- Device pairing.
+- Local device communication.
+- Remote device communication.
+- Manual exchange rate updates.
+- Automatic exchange rate retrieval.
+- Invalid API responses.
+- Missing currency values.
+- Device offline behavior.
+- Command acknowledgement.
+- Duplicate command prevention.
+- Configuration validation.
+- GBP 180-degree orientation.
+- Brightness control.
+- Offline caching.
+- Firmware update authorization.
+- Application restart and recovery.
+
+Provide a separate development simulator for testing when physical hardware is unavailable.
+
+Clearly label simulator devices and simulated rates.
+
+Do not mix simulation records with production data.
+
+## 23. Development deliverables
+
+Generate:
+
+1. Complete Android application source code.
+2. Installable Android APK.
+3. Android App Bundle when supported.
+4. Backend database schema and migrations.
+5. Authentication and authorization implementation.
+6. Row Level Security policies.
+7. Device communication service.
+8. ESP32 API integration documentation.
+9. Required ESP32 firmware modifications or compatible reference firmware.
+10. Environment variable template without secrets.
+11. Installation and deployment documentation.
+12. Device onboarding guide.
+13. Administrator user guide.
+14. Test results and known limitations.
+
+## 24. Implementation priorities
+
+Build the application in the following stages:
+
+Phase 1:
+Authentication, organization management, dashboard and device registration.
+
+Phase 2:
+Local ESP32 connectivity, manual exchange rates, display configuration and brightness control.
+
+Phase 3:
+Automatic exchange rate providers, hybrid mode, offline storage and synchronization.
+
+Phase 4:
+Cloud connectivity, remote device management, notifications and audit logs.
+
+Phase 5:
+Visual LED layout designer, firmware management, advanced diagnostics and reporting.
+
+Phase 6:
+Security review, hardware integration testing, Android APK generation and production deployment.
+
+## Final instructions
+
+Build a real working application, not just a UI mockup.
+
+Every button must have a functional implementation or be explicitly marked as unavailable until its dependency is implemented.
+
+Use real backend records and actual device responses.
+
+Do not invent successful device connections, exchange rates, synchronization results or firmware updates.
+
+Keep the code modular, maintainable and extensible.
+
+Where hardware capabilities are unavailable, disable the relevant controls and explain the missing dependency.
+
+The final product should be a professional, multi-user, multi-device IoT foreign exchange management platform that ABROB Industry can deploy commercially to financial institutions.
+:::Recommended technology architecture
+Component	Recommended technology
+Android application	Kotlin + Jetpack Compose
+Alternative framework	Flutter
+Backend	Supabase
+Database	PostgreSQL
+Authentication	Supabase Auth
+Remote IoT communication	MQTT over TLS
+Local communication	ESP32 REST API
+Offline application storage	Room / SQLite
+ESP32 persistent storage	Preferences / NVS
+Firmware updates	ESP32 OTA
+Physical display	MAX7219 + MD_Parola

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">FX Display Board</string>
+    <string name="brand_full_title">Digital Foreign Exchange Display Board</string>
+    <string name="brand_author">Saudat Bello Adamu</string>
+    <string name="brand_institution">Hussaini Adamu Federal Polytechnic, Kazaure</string>
+    <string name="brand_department">Department of Banking and Finance</string>
+    <string name="brand_state">Jigawa State</string>
+    <string name="brand_year">2026</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_rates">Rates</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+    <string name="error_invalid_email">Please enter a valid email address.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_password_length">Password must be at least 8 characters.</string>
+    <string name="error_required_field">This field is required.</string>
+    <string name="provider_disclaimer">Third-party community JSON feed — not an official direct CBN API.</string>
+    <string name="simulator_banner">SIMULATOR MODE — Isolated sandbox data. Not connected to live hardware.</string>
+</resources>

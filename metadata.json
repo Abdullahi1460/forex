@@ -1,0 +1,6 @@
+{
+  "name": "FX Display Board",
+  "description": "Digital Foreign Exchange Display Board management platform developed for Hussaini Adamu Federal Polytechnic, Kazaure (Dept. of Banking and Finance, 2026) by Saudat Bello Adamu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

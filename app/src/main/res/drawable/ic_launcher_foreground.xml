@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer LED display board bezel inside 66dp safe zone (x:24..84, y:28..80) -->
+    <path
+        android:fillColor="#12357F"
+        android:pathData="M28,28h52c2.2,0 4,1.8 4,4v44c0,2.2 -1.8,4 -4,4H28c-2.2,0 -4,-1.8 -4,-4V32c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Matte black LED panel recess -->
+    <path
+        android:fillColor="#020B21"
+        android:pathData="M29,33h50v42h-50z" />
+    <!-- Header accent strip (brand electric cyan) -->
+    <path
+        android:fillColor="#00CCFE"
+        android:pathData="M32,36h44v6h-44z" />
+    <!-- Row 1 BUY/SELL LED matrix bars (amber + red) -->
+    <path
+        android:fillColor="#FF9500"
+        android:pathData="M32,46h19v5h-19z" />
+    <path
+        android:fillColor="#FF3B30"
+        android:pathData="M57,46h19v5h-19z" />
+    <!-- Row 2 BUY/SELL LED matrix bars -->
+    <path
+        android:fillColor="#FF9500"
+        android:pathData="M32,55h19v5h-19z" />
+    <path
+        android:fillColor="#FF3B30"
+        android:pathData="M57,55h19v5h-19z" />
+    <!-- Row 3 BUY/SELL LED matrix bars -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M32,64h19v5h-19z" />
+    <path
+        android:fillColor="#00CCFE"
+        android:pathData="M57,64h19v5h-19z" />
+</vector>

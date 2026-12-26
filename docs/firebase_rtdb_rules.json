@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "orgs": {
+      "$orgId": {
+        ".read": "auth != null && root.child('orgs').child($orgId).child('members').child(auth.uid).exists()",
+        "members": {
+          "$uid": {
+            ".write": "auth != null && root.child('orgs').child($orgId).child('members').child(auth.uid).child('role').val() === 'org_owner'"
+          }
+        },
+        "rates": {
+          ".write": "auth != null && root.child('orgs').child($orgId).child('members').child(auth.uid).child('role').val().matches(/^(super_admin|org_owner|admin|operator)$/)"
+        },
+        "devices": {
+          "$deviceId": {
+            ".read": "auth != null && (root.child('orgs').child($orgId).child('members').child(auth.uid).exists() || auth.token.device_id === $deviceId)",
+            "status": {
+              ".write": "auth != null && (auth.token.device_id === $deviceId || root.child('orgs').child($orgId).child('members').child(auth.uid).child('role').val().matches(/^(super_admin|org_owner|admin)$/))"
+            },
+            "config": {
+              ".write": "auth != null && root.child('orgs').child($orgId).child('members').child(auth.uid).child('role').val().matches(/^(super_admin|org_owner|admin)$/)"
+            },
+            "commands": {
+              "$cmdId": {
+                ".write": "auth != null && (root.child('orgs').child($orgId).child('members').child(auth.uid).child('role').val().matches(/^(super_admin|org_owner|admin|operator)$/) || auth.token.device_id === $deviceId)"
+              }
+            }
+          }
+        },
+        "audit_logs": {
+          "$logId": {
+            ".write": "auth != null && !data.exists() && root.child('orgs').child($orgId).child('members').child(auth.uid).exists()"
+          }
+        }
+      }
+    }
+  }
+}
