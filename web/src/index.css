@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Exact brand colors (#002168 navy & #00CCFE electric cyan) */
+  --color-brand-navy: #002168;
+  --color-brand-navy-950: #020b21;
+  --color-brand-navy-900: #041436;
+  --color-brand-navy-850: #071b47;
+  --color-brand-navy-700: #12357f;
+  --color-brand-navy-600: #1c4599;
+
+  --color-brand-cyan: #00ccfe;
+  --color-brand-cyan-mid: #05b5e3;
+  --color-brand-cyan-700: #00769c;
+  --color-brand-cyan-100: #cff6ff;
+  --color-brand-cyan-50: #eafbff;
+
+  --color-led-bezel: #070b12;
+  --color-led-cell-off: #18202c;
+  --color-led-red: #ff3b30;
+  --color-led-amber: #ff9500;
+  --color-led-green: #30d158;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.led-glow-red {
+  text-shadow: 0 0 8px rgba(255, 59, 48, 0.55);
+}
+
+.led-glow-amber {
+  text-shadow: 0 0 8px rgba(255, 149, 0, 0.55);
+}
+
+.led-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 204, 254, 0.55);
+}
+
+.led-matrix-bg {
+  background-color: #070b12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+/* Custom range slider */
+input[type="range"].brand-slider {
+  accent-color: #002168;
+}
+
+.dark input[type="range"].brand-slider {
+  accent-color: #00ccfe;
+}
